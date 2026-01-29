@@ -1,0 +1,299 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ocean {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg,
+        #87CEEB 0%,
+        #4A90B8 15%,
+        #2E6B8A 30%,
+        #1E4D6B 50%,
+        #0D3A5C 70%,
+        #062840 100%
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+/* Water surface effect */
+.surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(180deg,
+        rgba(135, 206, 235, 0.8) 0%,
+        rgba(135, 206, 235, 0) 100%
+    );
+    animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* Bubbles */
+.bubbles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -50px;
+    background: radial-gradient(circle at 30% 30%,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0.1) 100%
+    );
+    border-radius: 50%;
+    animation: rise linear infinite;
+}
+
+.bubble:nth-child(1) { left: 10%; width: 20px; height: 20px; animation-duration: 8s; animation-delay: 0s; }
+.bubble:nth-child(2) { left: 25%; width: 15px; height: 15px; animation-duration: 10s; animation-delay: 1s; }
+.bubble:nth-child(3) { left: 40%; width: 25px; height: 25px; animation-duration: 7s; animation-delay: 2s; }
+.bubble:nth-child(4) { left: 55%; width: 12px; height: 12px; animation-duration: 12s; animation-delay: 0.5s; }
+.bubble:nth-child(5) { left: 70%; width: 18px; height: 18px; animation-duration: 9s; animation-delay: 3s; }
+.bubble:nth-child(6) { left: 85%; width: 22px; height: 22px; animation-duration: 11s; animation-delay: 1.5s; }
+.bubble:nth-child(7) { left: 15%; width: 10px; height: 10px; animation-duration: 13s; animation-delay: 4s; }
+.bubble:nth-child(8) { left: 60%; width: 14px; height: 14px; animation-duration: 8s; animation-delay: 2.5s; }
+
+@keyframes rise {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+    }
+}
+
+/* Seaweed */
+.seaweed-container {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+}
+
+.seaweed {
+    width: 30px;
+    height: 150px;
+    background: linear-gradient(180deg, #2D5A27 0%, #1A3A15 100%);
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite;
+}
+
+.seaweed:nth-child(1) { height: 120px; animation-delay: 0s; }
+.seaweed:nth-child(2) { height: 180px; animation-delay: 0.5s; }
+.seaweed:nth-child(3) { height: 140px; animation-delay: 1s; }
+.seaweed:nth-child(4) { height: 160px; animation-delay: 1.5s; }
+.seaweed:nth-child(5) { height: 130px; animation-delay: 2s; }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* Sandy bottom */
+.sand {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg,
+        #C2A366 0%,
+        #A68B4B 50%,
+        #8B7340 100%
+    );
+    border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+}
+
+.sand::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 10% 50%, #D4B87A 2px, transparent 2px),
+        radial-gradient(circle at 30% 70%, #D4B87A 3px, transparent 3px),
+        radial-gradient(circle at 50% 40%, #D4B87A 2px, transparent 2px),
+        radial-gradient(circle at 70% 60%, #D4B87A 2px, transparent 2px),
+        radial-gradient(circle at 90% 50%, #D4B87A 3px, transparent 3px);
+}
+
+/* Fish container */
+.fish-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Fish styles */
+.fish {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    transition: top 2s ease-in-out;
+}
+
+.fish.swimming-right {
+    animation: swimRight linear infinite;
+}
+
+.fish.swimming-left {
+    animation: swimLeft linear infinite;
+    transform: scaleX(-1);
+}
+
+@keyframes swimRight {
+    from { left: -150px; }
+    to { left: calc(100vw + 150px); }
+}
+
+@keyframes swimLeft {
+    from { left: calc(100vw + 150px); }
+    to { left: -150px; }
+}
+
+.fish-body {
+    position: relative;
+    width: 80px;
+    height: 40px;
+    border-radius: 50% 40% 40% 50%;
+    animation: wiggle 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes wiggle {
+    from { transform: rotate(-2deg); }
+    to { transform: rotate(2deg); }
+}
+
+.fish-eye {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    top: 10px;
+    right: 15px;
+}
+
+.fish-eye::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    top: 3px;
+    right: 2px;
+}
+
+.fish-tail {
+    position: absolute;
+    left: -20px;
+    width: 0;
+    height: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-right: 25px solid;
+    animation: tailWag 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes tailWag {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+
+.fish-fin-top {
+    position: absolute;
+    top: -15px;
+    left: 30px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 20px solid;
+}
+
+.fish-fin-bottom {
+    position: absolute;
+    bottom: -10px;
+    left: 35px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 15px solid;
+}
+
+/* Title overlay */
+.title-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.title-overlay h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.title-overlay p {
+    font-size: 1.5rem;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .title-overlay h1 {
+        font-size: 2rem;
+    }
+
+    .title-overlay p {
+        font-size: 1rem;
+    }
+
+    .fish-body {
+        width: 60px;
+        height: 30px;
+    }
+}
